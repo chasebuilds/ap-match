@@ -232,6 +232,10 @@ Layout: `src/ap_match/` holds `loader.py` (CSV/xlsx and column mapping), `config
 `pipeline.py`, `report.py` with `templates/report.html`, `generate.py` (synthetic data)
 and `evaluate.py`.
 
+## Related projects
+
+- [je-testing](https://github.com/chasebuilds/je-testing): journal entry testing for audit, Benford and rule-based risk scoring
+
 ## License
 
 MIT. See [LICENSE](LICENSE).
