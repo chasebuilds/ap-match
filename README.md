@@ -236,6 +236,7 @@ and `evaluate.py`.
 
 - [je-testing](https://github.com/chasebuilds/je-testing): journal entry testing for audit, Benford and rule-based risk scoring
 - [sales-tax](https://github.com/chasebuilds/sales-tax): sales tax calculator and economic nexus tracker (fictional rate tables)
+- [cash-forecast](https://github.com/chasebuilds/cash-forecast): 13-week direct cash flow forecast
 
 ## License
 
