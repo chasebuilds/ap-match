@@ -1,0 +1,57 @@
+# Example ap-match config. Every key is optional; omitted keys use the defaults shown.
+# Put it next to your CSV files as ap-match.toml, or pass --config.
+
+# as_of = "2026-06-30"          # default: latest date found in the data
+# date_format = "%m/%d/%Y"      # default: ISO dates (YYYY-MM-DD)
+
+# File names, relative to the data folder (absolute paths are rejected).
+[files]
+# invoices = "exports/ap_invoice_lines.csv"
+
+# Column mapping, only where auto-detect guesses wrong: canonical name = "header in your file".
+[columns.invoices]
+# invoice_number = "Vendor Inv #"
+# amount = "Ext Amt"
+
+# A difference passes when it is within the LARGER of the percent and absolute limits.
+[tolerance]
+qty_pct = "0"
+qty_abs = "0"
+price_pct = "2"
+price_abs = "0.01"
+
+# Per-vendor override; unspecified fields inherit from [tolerance].
+[tolerance.vendor.V003]
+price_pct = "5"
+
+# Unit conversions: quantity in `from` x factor = quantity in `to`. `item` is optional.
+[[uom]]
+item = "PAPER-RM"
+from = "BOX"
+to = "EA"
+factor = "10"
+
+[match]
+freight_max_pct = "10"      # freight above this share of goods+services is flagged
+# tax_rate_pct = "6"        # check tax lines against this rate (off by default)
+tax_tolerance_abs = "0.05"
+rni_days = 30               # received-not-invoiced older than this is flagged
+
+[duplicates]
+dup_window_days = 10
+dup_min_score = 60
+
+[vendors]
+bank_change_days = 30
+large_payment = "10000"
+
+[analytics]
+approval_threshold = "5000"
+split_window_days = 3
+split_floor_pct = "40"      # each split part must be at least this share of the threshold
+just_under_pct = "5"
+round_multiple = "1000"
+round_min = "1000"
+benford_min_amount = "10"
+holiday_calendar = "us_federal"   # or "none"
+# extra_holidays = ["2026-12-24"]
