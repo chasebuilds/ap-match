@@ -235,6 +235,7 @@ and `evaluate.py`.
 ## Related projects
 
 - [je-testing](https://github.com/chasebuilds/je-testing): journal entry testing for audit, Benford and rule-based risk scoring
+- [sales-tax](https://github.com/chasebuilds/sales-tax): sales tax calculator and economic nexus tracker (fictional rate tables)
 
 ## License
 
