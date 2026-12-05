@@ -104,7 +104,7 @@ def test_cli_generate_run_outputs(tmp_path, capsys):
         body = (out / name).read_text(encoding="utf-8")
         # never leak local paths into outputs
         assert str(tmp_path) not in body and str(tmp_path.as_posix()) not in body
-        assert "—" not in body
+        assert "\u2014" not in body
     html = (out / "report.html").read_text(encoding="utf-8")
     assert "http://" not in html and "https://" not in html and "@import" not in html
     assert "__AP_MATCH_DATA__" not in html
